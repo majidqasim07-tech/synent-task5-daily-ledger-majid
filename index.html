@@ -1,67 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2efe7">
-  <meta name="description" content="Daily Ledger is a quiet, local-first place to keep track of the work that matters today.">
-  <title>Daily Ledger — make room for the work</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9e5d9"><meta name="description" content="A simple, local task register.">
+<title>Daybook — a task register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Literata:opsz,wght@7..72,500;7..72,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="#" aria-label="Daily Ledger home"><span class="mark">dl.</span><span>DAILY LEDGER</span></a>
-    <p class="top-note">A little order for the day.</p>
-    <time id="today-date" class="date-stamp"></time>
-  </header>
-
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div class="intro-copy">
-        <p class="eyebrow">YOUR PERSONAL WORKING LIST</p>
-        <h1 id="page-title">Make room for<br><em>what matters.</em></h1>
-        <p class="intro-text">Put the loose ends somewhere safe. Then take them one at a time.</p>
-      </div>
-      <div class="intro-image" role="img" aria-label="A calm, sunlit desk with a notebook and coffee">
-        <span>ONE DAY AT A TIME</span>
-      </div>
-    </section>
-
-    <section class="workspace" aria-label="Task manager">
-      <div class="list-heading">
-        <div><p class="eyebrow">THE LIST</p><h2>Today's work</h2></div>
-        <p id="progress-copy" class="progress-copy">0 of 0 finished</p>
-      </div>
-      <form id="task-form" class="task-form">
-        <label class="sr-only" for="task-input">Write a task</label>
-        <input id="task-input" name="task" type="text" maxlength="120" placeholder="What needs doing?" autocomplete="off" required>
-        <button type="submit">Add to list <span aria-hidden="true">＋</span></button>
-      </form>
-      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-
-      <div class="list-tools">
-        <div class="filters" role="group" aria-label="Filter tasks">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span id="count-all">0</span></button>
-          <button class="filter" type="button" data-filter="active" aria-pressed="false">To do <span id="count-active">0</span></button>
-          <button class="filter" type="button" data-filter="completed" aria-pressed="false">Done <span id="count-completed">0</span></button>
-        </div>
-        <button id="clear-completed" class="text-button" type="button">Clear completed</button>
-      </div>
-
-      <ul id="task-list" class="task-list" aria-label="Your tasks">
-        <li class="empty-state"><span class="empty-mark">↳</span><p>Your list is clear.<br><small>Add a task when you're ready.</small></p></li>
-      </ul>
-      <p class="storage-note"><span aria-hidden="true">●</span> Saved on this device automatically</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-main"><a class="footer-brand" href="#">daily ledger<span>.</span></a><p>A simple place to keep your promises to yourself.</p></div>
-    <div class="footer-meta"><span>BUILT WITH HTML · CSS · JAVASCRIPT</span><span>YOUR TASKS STAY IN YOUR BROWSER</span><span>© <span id="year"></span> MAJID QASIM</span></div>
-  </footer>
-</body>
-</html>
+<header class="topline"><a href="#" class="wordmark">DAYBOOK<span> / 05</span></a><span class="topnote">A SMALL REGISTER FOR THE WORK IN FRONT OF YOU</span><time id="today"></time></header>
+<main>
+<section class="intro"><div class="intro-copy"><p class="eyebrow">PERSONAL TASK REGISTER</p><h1>Keep the day<br><em>in hand.</em></h1><p class="lede">Write it down. Do the work. Cross it off. Your list stays in this browser, ready when you return.</p></div><figure class="desk-photo"><img src="https://images.unsplash.com/photo-1455390582262-044c87d3f8a2?auto=format&fit=crop&w=1200&q=85" alt="Notebook and pen on a work desk"><figcaption>NOTES BEFORE NOON</figcaption></figure></section>
+<section class="workspace" aria-labelledby="list-title">
+<div class="list-heading"><div><p class="eyebrow">TODAY'S REGISTER</p><h2 id="list-title">The list</h2></div><p class="count" id="count">0 OPEN / 0 TOTAL</p></div>
+<form id="task-form" class="entry"><label class="visually-hidden" for="task-input">Write a task</label><input id="task-input" name="task" maxlength="120" placeholder="What needs doing?" autocomplete="off" required><button type="submit">Add to list <span aria-hidden="true">＋</span></button></form>
+<div class="list-tools"><div class="filters" role="group" aria-label="Filter tasks"><button type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button><button type="button" data-filter="open" aria-pressed="false">Open <span id="open-count">0</span></button><button type="button" data-filter="done" aria-pressed="false">Done <span id="done-count">0</span></button></div><button type="button" id="clear-done" class="clear" disabled>Clear finished</button></div>
+<ul id="task-list" class="task-list" aria-live="polite"></ul>
+<p id="empty" class="empty">Nothing on the page yet. Add the first thing you need to do.</p>
+<p id="notice" class="notice" role="status"></p>
+</section>
+</main>
+<footer><div><a href="#" class="footer-mark">DAYBOOK.</a><p>A quieter way to keep track of what matters today.</p></div><div class="footer-meta"><span>MADE BY MAJID QASIM</span><span>YOUR TASKS STAY ON THIS DEVICE</span><span>© <b id="year"></b></span></div></footer>
+</body></html>
