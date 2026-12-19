@@ -2,22 +2,25 @@
 
 A responsive, local-first to-do list built with vanilla HTML, CSS and JavaScript.
 
-## Features
-- Add tasks, mark them complete and delete individual tasks.
-- Filter the list by all, to-do and completed.
-- Clear completed tasks in one action.
-- Task data persists in browser `localStorage), including after refresh.
-- Keyboard-friendly controls, visible focus states and live status announcements.
-- Responsive layout with a relevant editorial desk photograph.
+## What it does
+Add a task, mark it complete, remove it, or clear completed work. Three filters keep the list manageable. Counts update as the list changes, and tasks persist in browser `localStorage` after refresh.
 
-## Run
-Open `index.html` in a modern browser. No build step, framework, account or API key is required.
+## Design and accessibility
+A paper-and-ink visual identity, restrained green accents, readable type, a relevant desk photograph, responsive layout, semantic landmarks, labelled form controls, keyboard focus styles and live status messages.
 
-## Storage and privacy
-Tasks are stored only in the current browser on the current device. Clearing browser site data removes them. This is a front-end demonstration, not cloud sync.
+## Run it
+Open `index.html` in a current browser. No build step, framework, account or API key is needed.
+
+## Storage
+Tasks stay in local browser storage on this device. They are not sent to a server or synced between browsers. Clearing browser site data removes them.
+
+## Files
+- `index.html` — semantic page structure
+- `style.css` — responsive visual system
+- `script.js` — task state, filters and persistence
+- `docs/TESTING.md` — manual verification checklist
 
 ## Stack
-Semantic HTML · CSS · Vanilla JavaScript · localStorage
+HTML · CSS · Vanilla JavaScript · localStorage
 
-## Author
-Majid Qasim — Synent Technologies Web Development Internship, Task 5.
+**Author:** Majid Qasim · Synent Technologies Web Development Internship
